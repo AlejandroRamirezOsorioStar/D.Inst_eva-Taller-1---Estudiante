@@ -1,0 +1,210 @@
+# =========================
+
+# EJERCICIO 1
+
+# Electrodomestico y Licuadora
+
+# =========================
+
+from abc import ABC, abstractmethod
+
+# Clase abstracta
+
+class Electrodomestico(ABC):
+
+```
+def __init__(self, marca):
+    self.marca = marca
+
+@abstractmethod
+def encender(self):
+    pass
+```
+
+# Subclase Licuadora
+
+class Licuadora(Electrodomestico):
+
+```
+def __init__(self, marca, velocidades):
+    super().__init__(marca)
+    self.velocidades = velocidades
+
+def encender(self):
+    print(f"La licuadora de marca {self.marca} ha sido encendida.")
+    print(f"Tiene {self.velocidades} velocidades disponibles.\n")
+```
+
+# Objetos de prueba
+
+licuadora1 = Licuadora("Oster", 5)
+licuadora2 = Licuadora("Black+Decker", 3)
+
+licuadora1.encender()
+licuadora2.encender()
+
+# =========================
+
+# EJERCICIO 2
+
+# Figura, Rectangulo y Triangulo
+
+# =========================
+
+from abc import ABC, abstractmethod
+
+# Clase abstracta
+
+class Figura(ABC):
+
+```
+@abstractmethod
+def calcular_area(self):
+    pass
+
+@abstractmethod
+def calcular_perimetro(self):
+    pass
+```
+
+# Subclase Rectangulo
+
+class Rectangulo(Figura):
+
+```
+def __init__(self, base, altura):
+    self.base = base
+    self.altura = altura
+
+def calcular_area(self):
+    return self.base * self.altura
+
+def calcular_perimetro(self):
+    return 2 * (self.base + self.altura)
+```
+
+# Subclase Triangulo
+
+class Triangulo(Figura):
+
+```
+def __init__(self, base, altura, lado_a, lado_b, lado_c):
+    self.base = base
+    self.altura = altura
+    self.lado_a = lado_a
+    self.lado_b = lado_b
+    self.lado_c = lado_c
+
+def calcular_area(self):
+    return (self.base * self.altura) / 2
+
+def calcular_perimetro(self):
+    return self.lado_a + self.lado_b + self.lado_c
+```
+
+# Objetos de prueba
+
+rectangulo = Rectangulo(10, 5)
+triangulo = Triangulo(6, 4, 5, 5, 6)
+
+print("RECTANGULO")
+print("Área:", rectangulo.calcular_area())
+print("Perímetro:", rectangulo.calcular_perimetro())
+
+print("\nTRIANGULO")
+print("Área:", triangulo.calcular_area())
+print("Perímetro:", triangulo.calcular_perimetro())
+
+# =========================
+
+# EJERCICIO 3
+
+# Contrato, Trabajador, Fijo y Temporal
+
+# =========================
+
+from abc import ABC, abstractmethod
+
+# Clase Contrato
+
+class Contrato:
+
+```
+def __init__(self, tipo, fecha_inicio, duracion_meses):
+    self.tipo = tipo
+    self.fecha_inicio = fecha_inicio
+    self.duracion_meses = duracion_meses
+```
+
+# Clase abstracta Trabajador
+
+class Trabajador(ABC):
+
+```
+def __init__(self, nombre, contrato):
+    self.nombre = nombre
+    self.contrato = contrato
+
+@abstractmethod
+def calcular_salario(self):
+    pass
+
+@abstractmethod
+def generar_reporte(self):
+    pass
+```
+
+# Subclase EmpleadoFijo
+
+class EmpleadoFijo(Trabajador):
+
+```
+def __init__(self, nombre, contrato, salario_base):
+    super().__init__(nombre, contrato)
+    self.salario_base = salario_base
+
+def calcular_salario(self):
+    return self.salario_base
+
+def generar_reporte(self):
+    print("===== REPORTE EMPLEADO FIJO =====")
+    print(f"Nombre: {self.nombre}")
+    print(f"Tipo de contrato: {self.contrato.tipo}")
+    print(f"Fecha de inicio: {self.contrato.fecha_inicio}")
+    print(f"Duración: {self.contrato.duracion_meses} meses")
+    print(f"Salario mensual: ${self.calcular_salario()}\n")
+```
+
+# Subclase EmpleadoTemporal
+
+class EmpleadoTemporal(Trabajador):
+
+```
+def __init__(self, nombre, contrato, tarifa_dia, dias_trabajados):
+    super().__init__(nombre, contrato)
+    self.tarifa_dia = tarifa_dia
+    self.dias_trabajados = dias_trabajados
+
+def calcular_salario(self):
+    return self.tarifa_dia * self.dias_trabajados
+
+def generar_reporte(self):
+    print("===== REPORTE EMPLEADO TEMPORAL =====")
+    print(f"Nombre: {self.nombre}")
+    print(f"Tipo de contrato: {self.contrato.tipo}")
+    print(f"Fecha de inicio: {self.contrato.fecha_inicio}")
+    print(f"Duración: {self.contrato.duracion_meses} meses")
+    print(f"Días trabajados: {self.dias_trabajados}")
+    print(f"Salario total: ${self.calcular_salario()}\n")
+```
+
+# Objetos de prueba
+
+contrato_fijo = Contrato("Fijo", "01/01/2026", 12)
+contrato_temporal = Contrato("Temporal", "15/02/2026", 6)
+
+empleado1 = EmpleadoFijo("Carlos", contrato_fijo, 2500)
+empleado2 = EmpleadoTemporal("Ana", contrato_temporal, 80, 20)
+
+empleado1.generar_reporte()
+empleado2.generar_reporte()
